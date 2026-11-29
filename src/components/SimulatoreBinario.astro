@@ -4,7 +4,7 @@ interface Props {
 }
 const { id = 'sim-bin-' + Math.random().toString(36).slice(2, 7) } = Astro.props;
 ---
-<div id={id} class="sim-card no-print">
+<div id={id} class="sim-card not-content no-print">
   <div class="sim-header">
     <h4>Simulatore Interattivo: 8 Bit, Esadecimale e Complemento a 2</h4>
     <p>Clicca sui singoli bit per accenderli (1) o spegnerli (0) e osserva le conversioni in tempo reale.</p>

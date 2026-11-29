@@ -4,7 +4,7 @@ interface Props {
 }
 const { id = 'sim-ipv4-' + Math.random().toString(36).slice(2, 7) } = Astro.props;
 ---
-<div id={id} class="ip-card no-print">
+<div id={id} class="ip-card not-content no-print">
   <div class="ip-header">
     <h4>Ispettore Interattivo: Indirizzo IPv4 in Decimale e Binario (32 bit)</h4>
     <p>Modifica i quattro ottetti (0 – 255) o scegli un preset per vedere la codifica a 32 bit e il tipo di indirizzo.</p>

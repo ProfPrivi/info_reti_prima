@@ -4,7 +4,7 @@ interface Props {
 }
 const { id = 'sim-gate-' + Math.random().toString(36).slice(2, 7) } = Astro.props;
 ---
-<div id={id} class="gate-card no-print">
+<div id={id} class="gate-card not-content no-print">
   <div class="gate-header">
     <h4>Simulatore Interattivo: Porte Logiche e Tabella di Verità</h4>
     <p>Seleziona una porta logica, aziona gli interruttori A e B e osserva la lampadina e la tabella di verità.</p>

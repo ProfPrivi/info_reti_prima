@@ -4,7 +4,7 @@ interface Props {
 }
 const { id = 'sim-cpu-' + Math.random().toString(36).slice(2, 7) } = Astro.props;
 ---
-<div id={id} class="cpu-card no-print">
+<div id={id} class="cpu-card not-content no-print">
   <div class="cpu-header">
     <h4>Simulatore Interattivo: Ciclo Fetch – Decode – Execute</h4>
     <p>Premi <strong>Prossima Fase</strong> per vedere la CPU eseguire passo-passo il calcolo <code>5 + 3</code> e salvare il risultato in RAM.</p>

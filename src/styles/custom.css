@@ -51,33 +51,142 @@ header.header,
     box-shadow: 0 0 10px var(--sl-color-accent) !important;
 }
 
-/* 1. Rompiamo la gabbia del testo: allarghiamo lo spazio centrale disponibile */
+/* =========================================
+   LAYOUT DESKTOP, CORPO CENTRALE E INDICE A SCOMPARSA
+   ========================================= */
 :root {
-  --sl-content-width: 65rem !important; /* Alzalo a 75rem se vuoi il testo larghissimo */
+  --sl-content-width: 100% !important;
+  --sl-sidebar-width: 17rem;
+  --toc-drawer-width: 20rem;
 }
 
-/* 2. Stringiamo la barra laterale in tutti i modi possibili (solo su PC) */
+main {
+  zoom: var(--lim-zoom, 1);
+}
+
+.main-pane .content-panel {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.main-pane .sl-container {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+}
+
 @media (min-width: 72rem) {
-  .right-sidebar-container,
-  aside.right-sidebar {
-    width: 180px !important;
-    min-width: 180px !important;
-    max-width: 180px !important;
-    flex-basis: 180px !important;
+  :root {
+    --sl-content-pad-x: 2.25rem;
+  }
+
+  html[data-has-toc] .main-pane,
+  html:not([data-has-toc]) .main-pane,
+  .main-pane {
+    order: 1;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    --sl-content-margin-inline: 0;
+  }
+
+  .right-sidebar-container {
+    order: 2;
+    flex: 0 0 0 !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  .right-sidebar {
+    position: fixed !important;
+    top: var(--sl-nav-height) !important;
+    inset-inline-end: 0 !important;
+    padding-top: 0 !important;
+    width: var(--toc-drawer-width) !important;
+    max-width: 85vw !important;
+    height: calc(100vh - var(--sl-nav-height)) !important;
+    z-index: calc(var(--sl-z-index-navbar) - 1) !important;
+    background-color: var(--sl-color-bg-sidebar) !important;
+    border-inline-start: 1px solid var(--sl-color-hairline) !important;
+    box-shadow: -8px 0 28px rgba(0, 0, 0, 0.28);
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    scrollbar-width: thin !important;
+    transform: translateX(100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.22s ease, visibility 0.22s ease;
+  }
+
+  body.toc-aperto .right-sidebar {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .right-sidebar-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 1.15rem 1rem 2rem !important;
+    box-sizing: border-box !important;
+  }
+
+  .right-sidebar-panel .sl-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .right-sidebar-panel h2 {
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.6rem !important;
+    border-bottom: 1px solid var(--sl-color-hairline);
+  }
+
+  .right-sidebar-panel ul,
+  .right-sidebar-panel li {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .right-sidebar-panel a {
+    box-sizing: border-box;
+    max-width: 100%;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+    font-size: 0.84rem !important;
+    line-height: 1.38 !important;
+    padding-block: 0.3rem !important;
+    padding-inline: calc(0.85rem * var(--depth, 0) + 0.45rem) 0.45rem !important;
+  }
+
+  .right-sidebar-panel a[aria-current='true'] {
+    background: var(--diag-accent-soft, rgba(86, 204, 242, 0.16));
+    font-weight: 600;
   }
 }
 
-/* --- MODALITÀ SCHERMO INTERO --- */
-body.schermo-intero .sidebar-pane,
-body.schermo-intero .right-sidebar-panel,
-body.schermo-intero .right-sidebar-container,
-body.schermo-intero aside.right-sidebar {
+/* --- MODALITÀ SCHERMO INTERO (LIM) --- */
+body.schermo-intero .sidebar-pane {
   display: none !important;
+}
+
+@media (max-width: 71.999rem) {
+  body.schermo-intero .right-sidebar-container {
+    display: none !important;
+  }
 }
 
 body.schermo-intero {
   --sl-sidebar-width: 0px !important;
-  --sl-content-width: 100% !important; 
+  --sl-content-inline-start: 0px !important;
+  --sl-content-width: 100% !important;
 }
 
 body.schermo-intero .main-frame {
@@ -85,14 +194,16 @@ body.schermo-intero .main-frame {
   margin-left: 0 !important;
 }
 
+html[data-has-toc] body.schermo-intero .main-pane,
+html:not([data-has-toc]) body.schermo-intero .main-pane,
 body.schermo-intero .main-pane {
-  grid-template-columns: 1fr !important;
   width: 100% !important;
-  max-width: none !important;
+  max-width: 100% !important;
 }
 
-body.schermo-intero .sl-container {
-  max-width: 95% !important;
+body.schermo-intero .main-pane .sl-container {
+  max-width: 96% !important;
+  margin-inline: auto !important;
 }
 
 /* --- SCHEMI SVG DIDATTICI --- */
@@ -124,6 +235,7 @@ body.schermo-intero .sl-container {
   header.header,
   .sidebar-pane,
   .right-sidebar-container,
+  .right-sidebar,
   aside.right-sidebar,
   #progress-container,
   .pagination-links,
@@ -133,6 +245,15 @@ body.schermo-intero .sl-container {
   .main-frame {
     padding: 0 !important;
     margin: 0 !important;
+  }
+  main {
+    zoom: 1 !important;
+  }
+  html[data-has-toc] .main-pane,
+  .main-pane,
+  .main-pane .sl-container {
+    width: 100% !important;
+    max-width: 100% !important;
   }
   body {
     background: #ffffff !important;
