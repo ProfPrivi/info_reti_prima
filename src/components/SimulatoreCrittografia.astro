@@ -1,0 +1,349 @@
+---
+interface Props {
+  id?: string;
+}
+const { id = 'sim-crypto-' + Math.random().toString(36).slice(2, 7) } = Astro.props;
+---
+<div id={id} class="crypto-card not-content no-print">
+  <div class="crypto-header">
+    <h4>Simulatore Interattivo: Cifrario di Cesare &amp; Chiave Pubblica (Lucchetto)</h4>
+    <p>Sperimenta dal vivo la cifratura a scorrimento (simmetrica) e la metafora della crittografia asimmetrica.</p>
+  </div>
+
+  <div class="crypto-tabs">
+    <button type="button" class="c-tab active" data-tab="cesare">1. Cifrario di Cesare (Simmetrica)</button>
+    <button type="button" class="c-tab" data-tab="lucchetto">2. Metafora del Lucchetto (Asimmetrica)</button>
+  </div>
+
+  <!-- TAB 1: CESARE -->
+  <div class="crypto-panel" data-panel="cesare">
+    <div class="cesare-controls">
+      <label class="c-field">
+        <span>Messaggio in chiaro:</span>
+        <input type="text" data-plain value="CIAO CLASSE PRIMA" maxlength="40" />
+      </label>
+      <label class="c-field">
+        <span>Chiave segreta (scorrimento: <strong data-shift-lbl>3</strong>):</span>
+        <input type="range" min="1" max="25" value="3" data-shift />
+      </label>
+    </div>
+
+    <div class="cesare-output">
+      <div class="out-box">
+        <span class="out-lbl">Testo Cifrato (viaggia in rete)</span>
+        <code class="cipher-text" data-cipher>FLDR FODVVH SULPD</code>
+      </div>
+      <div class="out-box ok">
+        <span class="out-lbl">Decifrato dal Destinatario (chiave -<span data-shift-dec>3</span>)</span>
+        <code class="plain-text" data-dec>CIAO CLASSE PRIMA</code>
+      </div>
+    </div>
+
+    <div class="bf-wrap">
+      <button type="button" class="bf-btn" data-bf>🔓 Simula attacco Brute Force (prova tutte le 25 chiavi)</button>
+      <div class="bf-results" data-bf-out hidden></div>
+    </div>
+  </div>
+
+  <!-- TAB 2: ASIMMETRICA -->
+  <div class="crypto-panel" data-panel="lucchetto" hidden>
+    <div class="asym-steps">
+      <button type="button" class="bf-btn primary" data-asym-next>▶ Passo Successivo</button>
+      <button type="button" class="bf-btn" data-asym-reset>↺ Ricomincia</button>
+      <span class="step-pill" data-asym-pill>Passo 1 / 4</span>
+    </div>
+
+    <div class="asym-stage">
+      <div class="actor">
+        <div class="actor-icon">👩🏻‍💻</div>
+        <strong>Alice (Mittente)</strong>
+        <span class="actor-note" data-alice>Vuole inviare un segreto a Bob su una rete pubblica.</span>
+      </div>
+      <div class="channel-box">
+        <div class="packet-icon" data-pkt>🔓</div>
+        <div class="channel-txt" data-channel>Bob invia ad Alice il suo Lucchetto Aperto (Chiave Pubblica).</div>
+      </div>
+      <div class="actor">
+        <div class="actor-icon">👨🏽‍💻</div>
+        <strong>Bob (Destinatario)</strong>
+        <span class="actor-note" data-bob>Tiene segreta in tasca la sua Chiave Privata 🔑.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .crypto-card {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #f8fafc;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 20px;
+    margin: 1.5rem auto;
+    max-width: 860px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+  .crypto-header { text-align: center; margin-bottom: 14px; }
+  .crypto-header h4 { margin: 0 0 6px 0; font-size: 1.15rem; color: #0f172a; }
+  .crypto-header p { margin: 0; font-size: 0.9rem; color: #475569; }
+  .crypto-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .c-tab {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid #94a3b8;
+    background: #ffffff;
+    color: #0f172a;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .c-tab.active {
+    background: #0f5682;
+    border-color: #0f5682;
+    color: #ffffff;
+  }
+  .cesare-controls {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 640px) {
+    .cesare-controls { grid-template-columns: 1fr; }
+  }
+  .c-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #334155;
+  }
+  .c-field input[type="text"] {
+    padding: 9px 12px;
+    border: 2px solid #0f5682;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: #ffffff;
+    color: #0f172a;
+  }
+  .c-field input[type="range"] { accent-color: #0f5682; }
+  .cesare-output {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 640px) {
+    .cesare-output { grid-template-columns: 1fr; }
+  }
+  .out-box {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-left: 5px solid #d97706;
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .out-box.ok { border-left-color: #16a34a; }
+  .out-lbl { font-size: 0.78rem; font-weight: 700; color: #475569; }
+  .cipher-text, .plain-text {
+    font-size: 1.08rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    word-break: break-word;
+    background: transparent;
+    color: #0f172a;
+  }
+  .bf-wrap { text-align: center; }
+  .bf-btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid #94a3b8;
+    background: #ffffff;
+    color: #0f172a;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.88rem;
+  }
+  .bf-btn.primary { background: #0f5682; border-color: #0f5682; color: #ffffff; }
+  .bf-results {
+    margin-top: 12px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px;
+    max-height: 170px;
+    overflow-y: auto;
+    text-align: left;
+    font-family: ui-monospace, monospace;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+  .asym-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .step-pill {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    font-weight: 800;
+    font-size: 0.84rem;
+  }
+  .asym-stage {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1fr;
+    gap: 12px;
+    align-items: stretch;
+  }
+  @media (max-width: 680px) {
+    .asym-stage { grid-template-columns: 1fr; }
+  }
+  .actor, .channel-box {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .channel-box { background: #eff6ff; border: 2px dashed #2563eb; }
+  .actor-icon { font-size: 2rem; }
+  .packet-icon { font-size: 2.2rem; }
+  .actor-note, .channel-txt { font-size: 0.85rem; color: #334155; font-weight: 600; }
+</style>
+
+<script is:inline define:vars={{ id }}>
+  (() => {
+    const root = document.getElementById(id);
+    if (!root) return;
+
+    const tabs = Array.from(root.querySelectorAll('.c-tab'));
+    const panels = Array.from(root.querySelectorAll('.crypto-panel'));
+    tabs.forEach((t) => {
+      t.addEventListener('click', () => {
+        const name = t.getAttribute('data-tab');
+        tabs.forEach((x) => x.classList.toggle('active', x === t));
+        panels.forEach((p) => { p.hidden = p.getAttribute('data-panel') !== name; });
+      });
+    });
+
+    function shiftText(str, k) {
+      const n = ((k % 26) + 26) % 26;
+      return str.toUpperCase().replace(/[A-Z]/g, (c) =>
+        String.fromCharCode(((c.charCodeAt(0) - 65 + n) % 26) + 65)
+      );
+    }
+
+    const inpPlain = root.querySelector('[data-plain]');
+    const inpShift = root.querySelector('[data-shift]');
+    const elLbl = root.querySelector('[data-shift-lbl]');
+    const elDecLbl = root.querySelector('[data-shift-dec]');
+    const elCipher = root.querySelector('[data-cipher]');
+    const elDec = root.querySelector('[data-dec]');
+    const elBfOut = root.querySelector('[data-bf-out]');
+
+    function updateCesare() {
+      const plain = inpPlain.value || '';
+      const k = Number(inpShift.value) || 3;
+      const cipher = shiftText(plain, k);
+      elLbl.textContent = String(k);
+      elDecLbl.textContent = String(k);
+      elCipher.textContent = cipher || '—';
+      elDec.textContent = shiftText(cipher, -k) || '—';
+      elBfOut.hidden = true;
+    }
+
+    inpPlain.addEventListener('input', updateCesare);
+    inpShift.addEventListener('input', updateCesare);
+    root.querySelector('[data-bf]').addEventListener('click', () => {
+      const cipher = elCipher.textContent;
+      const kReal = Number(inpShift.value);
+      const rows = [];
+      for (let k = 1; k <= 25; k++) {
+        const dec = shiftText(cipher, -k);
+        const mark = k === kReal ? '  <-- CHIAVE TROVATA!' : '';
+        rows.push(`<div><strong>Chiave -${String(k).padStart(2, '0')}:</strong> ${dec}${mark}</div>`);
+      }
+      elBfOut.innerHTML = rows.join('');
+      elBfOut.hidden = false;
+    });
+    updateCesare();
+
+    const asymData = [
+      {
+        pill: 'Passo 1 / 4',
+        pkt: '🔓',
+        alice: 'Alice vuole spedire un messaggio segreto a Bob senza aver mai scambiato password prima.',
+        channel: 'Bob invia ad Alice in chiaro il proprio LUCCHETTO APERTO (Chiave Pubblica). Anche se uno spione lo copia, non può aprirlo!',
+        bob: 'Bob tiene segreta e mai trasmessa la propria Chiave Privata 🔑.'
+      },
+      {
+        pill: 'Passo 2 / 4',
+        pkt: '📦🔒',
+        alice: 'Alice mette il messaggio nella scatola e fa scattare il lucchetto di Bob (cifratura con Chiave Pubblica).',
+        channel: 'Da questo istante nemmeno Alice può più riaprire la scatola senza la chiave privata di Bob!',
+        bob: 'Bob attende il pacchetto chiuso.'
+      },
+      {
+        pill: 'Passo 3 / 4',
+        pkt: '🕵️ ❌ 🔒',
+        alice: 'Il pacchetto cifrato attraversa Internet.',
+        channel: 'Un intercettatore sulla rete vede la scatola chiusa, ma senza la Chiave Privata di Bob vede solo dati incomprensibili.',
+        bob: 'Il pacchetto arriva intatto al server/PC di Bob.'
+      },
+      {
+        pill: 'Passo 4 / 4',
+        pkt: '🔑 ✅ 📄',
+        alice: 'Comunicazione riservata riuscita senza mai trasmettere chiavi segrete!',
+        channel: 'È lo stesso principio matematico alla base di HTTPS (TLS) quando ti colleghi a un sito sicuro.',
+        bob: 'Bob usa la sua Chiave Privata 🔑 (che possiede solo lui) e legge il messaggio in chiaro!'
+      }
+    ];
+
+    let stepIdx = 0;
+    const elPill = root.querySelector('[data-asym-pill]');
+    const elPkt = root.querySelector('[data-pkt]');
+    const elAlice = root.querySelector('[data-alice]');
+    const elChan = root.querySelector('[data-channel]');
+    const elBob = root.querySelector('[data-bob]');
+    const btnNext = root.querySelector('[data-asym-next]');
+
+    function renderAsym() {
+      const s = asymData[stepIdx];
+      elPill.textContent = s.pill;
+      elPkt.textContent = s.pkt;
+      elAlice.textContent = s.alice;
+      elChan.textContent = s.channel;
+      elBob.textContent = s.bob;
+      btnNext.disabled = stepIdx === asymData.length - 1;
+    }
+
+    btnNext.addEventListener('click', () => {
+      if (stepIdx < asymData.length - 1) { stepIdx++; renderAsym(); }
+    });
+    root.querySelector('[data-asym-reset]').addEventListener('click', () => {
+      stepIdx = 0; renderAsym();
+    });
+    renderAsym();
+  })();
+</script>

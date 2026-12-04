@@ -55,7 +55,8 @@ export default defineConfig({
                     label: '🤖 Educazione Civica',
                     collapsed: true,
                     items: [
-                        { label: 'Uso consapevole della AI', link: '/civica/' }
+                        { label: 'Uso consapevole della AI', link: '/civica/' },
+                        { label: 'Sicurezza Informatica e Difesa Digitale', link: '/civica-sicurezza/' }
                     ]
                 },
                 {

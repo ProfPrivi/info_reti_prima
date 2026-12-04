@@ -1,13 +1,13 @@
 ---
-title: 4 Ripasso Generale (Moduli 4.1 - 4.4)
-description: Test di autovalutazione teorico a risposte aperte su reti di calcolatori, topologie, commutazione di pacchetto, dispositivi, MAC, IP, DNS, HTTP e HTTPS.
+title: 4 Ripasso Generale (Moduli 4.1 - 4.6)
+description: "Test di autovalutazione teorico a risposte aperte su reti, pacchetti, dispositivi, MAC, IP, DNS, HTTP/HTTPS, storia di Internet, servizi e crittografia."
 ---
 
 ### Introduzione
 
-Avete completato l'Unità 4 dedicata alle **Reti di Comunicazione e a Internet**: dalle tipologie fisiche fino ai pacchetti che attraversano il mondo, dagli indirizzi MAC e IP fino al DNS e alla sicurezza HTTPS.
+Avete completato l'Unità 4 dedicata alle **Reti di Comunicazione e a Internet**: dalle topologie fisiche ai pacchetti, dagli indirizzi MAC e IP al DNS, dalla storia di Internet e posta elettronica fino alla crittografia e ai Firewall.
 
-Qui sotto trovate **26 domande teoriche a risposta aperta** suddivise per lezione. Mettetevi alla prova rispondendo prima sul quaderno o a voce alta, poi aprite **"Mostra la risposta"** per controllare la preparazione. Buono studio!
+Qui sotto trovate **34 domande teoriche a risposta aperta** suddivise per lezione. Mettetevi alla prova rispondendo prima sul quaderno o a voce alta, poi aprite **"Mostra la risposta"** per controllare la preparazione. Buono studio!
 
 ---
 
@@ -200,6 +200,64 @@ Qui sotto trovate **26 domande teoriche a risposta aperta** suddivise per lezion
 <details>
   <summary><strong>Mostra la risposta</strong></summary>
   <p>No: HTTPS garantisce soltanto che il canale di trasmissione è cifrato e che il server corrisponde al dominio mostrato, ma anche un sito truffaldino può avere un certificato HTTPS valido sul proprio dominio falso. Occorre sempre verificare attentamente il nome di dominio nell'URL.</p>
+</details>
+<br/>
+
+#### Sezione 5: Storia di Internet, Servizi oltre il Web e Crittografia (Moduli 4.5 - 4.6)
+
+**27. Quali furono le tappe chiave che portarono da ARPANET (1969) a Internet in Italia (1986) e al Web (1989)?**
+<details>
+  <summary><strong>Mostra la risposta</strong></summary>
+  <p>Nel 1969 nacque <strong>ARPANET</strong> (commutazione di pacchetto); nel 1983 fu adottato lo standard universale <strong>TCP/IP</strong>; il 30 aprile <strong>1986</strong> partì da <strong>Pisa</strong> (CNR) la prima connessione Internet italiana; nel <strong>1989</strong> Tim Berners-Lee ideò il World Wide Web al CERN.</p>
+</details>
+<br/>
+
+**28. Qual è il ruolo di `SMTP` rispetto a `IMAP` e `POP3` nella posta elettronica?**
+<details>
+  <summary><strong>Mostra la risposta</strong></summary>
+  <p><code>SMTP</code> gestisce l'<strong>invio</strong> dei messaggi in uscita; <code>IMAP</code> e <code>POP3</code> gestiscono la <strong>ricezione</strong>. <code>IMAP</code> mantiene i messaggi sincronizzati sul server tra più dispositivi, mentre <code>POP3</code> li scarica in locale sul singolo PC.</p>
+</details>
+<br/>
+
+**29. Che cos'è la PEC e quando ha valore legale di raccomandata A/R?**
+<details>
+  <summary><strong>Mostra la risposta</strong></summary>
+  <p>La <strong>Posta Elettronica Certificata (PEC)</strong> emette ricevute digitali firmate di accettazione e consegna. Ha valore legale equivalente a una raccomandata A/R <strong>solo quando sia il mittente sia il destinatario utilizzano caselle PEC</strong>.</p>
+</details>
+<br/>
+
+**30. Cosa indica il paradigma *IoT (Internet of Things)* e qual è il suo principale rischio di sicurezza?**
+<details>
+  <summary><strong>Mostra la risposta</strong></summary>
+  <p>Indica l'estensione di Internet a miliardi di oggetti fisici e sensori (domotica, wearable, industria, smart city). Il rischio principale è che molti dispositivi economici hanno password di fabbrica deboli e raramente ricevono aggiornamenti di sicurezza.</p>
+</details>
+<br/>
+
+**31. Perché il Cifrario di Cesare è vulnerabile a un attacco *Brute Force*?**
+<details>
+  <summary><strong>Mostra la risposta</strong></summary>
+  <p>Perché esistono soltanto 25 chiavi di scorrimento possibili: un computer le prova tutte istantaneamente recuperando il testo in chiaro.</p>
+</details>
+<br/>
+
+**32. Spiega la differenza tra Crittografia Simmetrica e Crittografia Asimmetrica.**
+<details>
+  <summary><strong>Mostra la risposta</strong></summary>
+  <p>La <strong>simmetrica</strong> (es. AES) usa un'unica chiave segreta condivisa ed è velocissima, ma è difficile scambiare la chiave su una rete pubblica. L'<strong>asimmetrica</strong> (es. RSA) usa una coppia <em>Chiave Pubblica + Chiave Privata</em>: chiunque può cifrare con la chiave pubblica, ma solo il proprietario può decifrare con la propria chiave privata.</p>
+</details>
+<br/>
+
+**33. Quali due garanzie matematiche offre una Firma Digitale?**
+<details>
+  <summary><strong>Mostra la risposta</strong></summary>
+  <p><strong>Autenticità</strong> (certifica l'identità del firmatario, l'unico a possedere la chiave privata) e <strong>Integrità</strong> (dimostra che il documento non è stato alterato neppure di un singolo bit dopo la firma).</p>
+</details>
+<br/>
+
+**34. Che ruolo svolge un Firewall e quali protocolli proteggono le reti Wi-Fi?**
+<details>
+  <summary><strong>Mostra la risposta</strong></summary>
+  <p>Il <strong>Firewall</strong> filtra il traffico di rete tra la LAN e Internet in base a indirizzi IP, porte e regole, bloccando accessi non autorizzati. Le reti Wi-Fi sono protette da cifratura radio moderna tramite <strong>WPA2</strong> o <strong>WPA3</strong>.</p>
 </details>
 
 ---

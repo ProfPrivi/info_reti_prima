@@ -1,13 +1,13 @@
 ---
-title: 1 Ripasso Generale (Moduli 1.1 - 1.9)
-description: Test di autovalutazione a risposte aperte sui fondamenti dell'informatica, architettura, aritmetica binaria, compressione e sistemi operativi
+title: 1 Ripasso Generale (Moduli 1.1 - 1.12)
+description: "Test di autovalutazione a risposte aperte su architettura, aritmetica binaria, compressione, storia moderna, licenze software, backup e Cloud"
 ---
 
 ### Introduzione
 
-Complimenti! Siete arrivati alla fine del primo grande blocco di questo corso. Avete viaggiato dalla preistoria dell'informatica con i primi calcolatori meccanici, fino a scoprire l'architettura invisibile, l'aritmetica binaria, la compressione dei dati e il sistema operativo che fanno funzionare i vostri smartphone e PC ogni singolo giorno.
+Complimenti! Siete arrivati alla fine del primo grande blocco di questo corso. Avete viaggiato dalla preistoria dell'informatica fino ai microprocessori moderni, scoprendo architettura, aritmetica binaria, compressione, sistema operativo, licenze software e Cloud.
 
-Prima di procedere verso nuovi orizzonti (come la programmazione vera e propria o la scoperta delle reti), è il momento di fermarsi e consolidare quanto appreso. Questo modulo è una "palestra" per la vostra mente: troverete 39 domande a risposta aperta che coprono tutti i concetti chiave affrontati finora. 
+Prima di procedere verso nuovi orizzonti, è il momento di consolidare quanto appreso: troverete 48 domande a risposta aperta che coprono tutti i concetti chiave affrontati nei moduli `1.1 – 1.12`.
 Leggete la domanda, provate a formulare la risposta a voce alta o sul quaderno e poi cliccate su **"Mostra la risposta"** per verificare se avete centrato il bersaglio. Buono studio!
 
 ---
@@ -146,7 +146,7 @@ Leggete la domanda, provate a formulare la risposta a voce alta o sul quaderno e
 </details>
 <br/>
 
-#### Sezione 4: Il Sistema Operativo e il File System (Modulo 1.6)
+#### Sezione 4: Il Sistema Operativo (Modulo 1.6 e cenni 1.12)
 
 **19. Qual è lo scopo primario del Sistema Operativo?**
 <details>
@@ -294,6 +294,85 @@ Leggete la domanda, provate a formulare la risposta a voce alta o sul quaderno e
 <details>
   <summary><strong>Mostra la risposta</strong></summary>
   <p>Sostituisce lunghe sequenze consecutive dello stesso simbolo con il numero di ripetizioni seguito dal simbolo stesso (es. <code>AAAAAAAABBBB</code> diventa <code>8A4B</code>), consentendo una ricostruzione identica all'originale.</p>
+</details>
+<br/>
+
+**39b. Perché la diffusione di Internet negli anni '90–2000 (modem 56k, Napster, Kazaa) accelerò enormemente lo sviluppo della compressione *lossy* audio e video?**
+<details>
+  <summary><strong>Mostra la risposta</strong></summary>
+  <p>Perché con le connessioni lente dell'epoca (~5 KB/s reali) era impraticabile trasmettere file non compressi (un brano da 31 MB richiedeva quasi due ore). Codec <em>lossy</em> come <strong>MP3</strong> (~3 MB) e <strong>DivX</strong> (~700 MB per un film) resero possibile lo scambio multimediale in rete, spingendo poi l'industria a creare gli attuali servizi di streaming legale.</p>
+</details>
+<br/>
+
+#### Sezione 6: Storia Moderna, Licenze Software, Percorsi e Cloud (Moduli 1.10 - 1.12)
+
+**40. Quali sono le cinque generazioni di computer e quale tecnologia caratterizza ciascuna?**
+<details>
+  <summary><strong>Mostra la risposta</strong></summary>
+  <p>1ª Valvole termoioniche; 2ª Transistor; 3ª Circuiti Integrati (Microchip); 4ª Microprocessore (VLSI, Personal Computer); 5ª Architetture parallele, Cloud Computing e Intelligenza Artificiale.</p>
+</details>
+<br/>
+
+**41. Perché Federico Faggin e Pier Giorgio Perotto sono figure storiche fondamentali dell'informatica?**
+<details>
+  <summary><strong>Mostra la risposta</strong></summary>
+  <p><strong>Federico Faggin</strong> progettò nel 1971 l'<strong>Intel 4004</strong>, il primo microprocessore commerciale della storia (un'intera CPU su un unico chip). <strong>Pier Giorgio Perotto</strong> guidò il team Olivetti che creò nel 1965 la <strong>Programma 101</strong>, prima calcolatrice programmabile da scrivania.</p>
+</details>
+<br/>
+
+**42. Che cosa afferma la Legge di Moore e perché oggi incontra dei limiti?**
+<details>
+  <summary><strong>Mostra la risposta</strong></summary>
+  <p>Afferma che il numero di transistor su un microchip raddoppia circa ogni 18–24 mesi a parità di costo. Oggi incontra limiti fisici perché i transistor hanno raggiunto dimensioni di pochi nanometri, vicine alla scala atomica.</p>
+</details>
+<br/>
+
+**43. Qual è la differenza tra Software di Base, Software Applicativo e Software di Sviluppo?**
+<details>
+  <summary><strong>Mostra la risposta</strong></summary>
+  <p>Il <strong>Software di Base</strong> gestisce l'hardware (OS, BIOS, driver); il <strong>Software Applicativo</strong> svolge attività per l'utente finale (browser, office, giochi); il <strong>Software di Sviluppo</strong> serve ai programmatori per scrivere ed eseguire codice (IDE, compilatori, interpreti).</p>
+</details>
+<br/>
+
+**44. Spiega la differenza tra Freeware e Software Open Source.**
+<details>
+  <summary><strong>Mostra la risposta</strong></summary>
+  <p>Il <strong>Freeware</strong> è gratuito ma a codice sorgente chiuso (non studiabile né modificabile). L'<strong>Open Source</strong> rende pubblico il codice sorgente permettendo di studiarlo, migliorarlo e redistribuirlo secondo la licenza (es. GPL o MIT).</p>
+</details>
+<br/>
+
+**45. A cosa servono le licenze Creative Commons (es. `CC BY-NC-SA`)?**
+<details>
+  <summary><strong>Mostra la risposta</strong></summary>
+  <p>Permettono agli autori di testi, foto e materiali didattici di autorizzare legalmente il riutilizzo delle proprie opere specificando condizioni chiare: citare l'autore (<code>BY</code>), uso non commerciale (<code>NC</code>), condividere con la stessa licenza (<code>SA</code>) o nessuna modifica (<code>ND</code>).</p>
+</details>
+<br/>
+
+**46. Che differenza c'è tra un percorso assoluto e un percorso relativo nel File System?**
+<details>
+  <summary><strong>Mostra la risposta</strong></summary>
+  <p>Il <strong>percorso assoluto</strong> parte sempre dalla radice (<code>C:\</code> o <code>/</code>) ed è valido da qualsiasi posizione; il <strong>percorso relativo</strong> parte dalla cartella corrente usando simboli come <code>.</code> (corrente) e <code>..</code> (cartella superiore).</p>
+</details>
+<br/>
+
+**46b. Quali sono le principali differenze tra la CLI di Windows (`CMD`) e quella di Linux (`Bash`)?**
+<details>
+  <summary><strong>Mostra la risposta</strong></summary>
+  <p>Cambia la radice (<code>C:\</code> vs <code>/</code>), il separatore (<code>\</code> vs <code>/</code>), la sensibilità alle maiuscole (Linux è <em>case-sensitive</em>) e alcuni nomi di comando: <code>dir</code> ↔ <code>ls</code>, <code>cd</code> ↔ <code>pwd</code>, <code>type</code> ↔ <code>cat</code>, <code>cls</code> ↔ <code>clear</code> (mentre <code>cd ..</code> e <code>mkdir</code> sono uguali).</p>
+</details>
+<br/>
+
+**47. Perché la sincronizzazione su OneDrive o Google Drive NON equivale a un vero Backup?**
+<details>
+  <summary><strong>Mostra la risposta</strong></summary>
+  <p>Perché la sincronizzazione replica in tempo reale anche le cancellazioni accidentali o i file cifrati da un Ransomware. Un <strong>backup</strong> è invece una copia storica indipendente che permette di recuperare lo stato precedente a un incidente.</p>
+</details>
+<br/>
+
+**48. In cosa consiste la Regola del Backup 3-2-1?**
+<details>
+  <summary><strong>Mostra la risposta</strong></summary>
+  <p>Conservare almeno <strong>3</strong> copie totali dei dati importanti, su almeno <strong>2</strong> supporti fisici differenti (es. SSD + disco esterno), con almeno <strong>1</strong> copia custodita fuori sede (<em>off-site</em>, es. Cloud crittografato).</p>
 </details>
 
 ---

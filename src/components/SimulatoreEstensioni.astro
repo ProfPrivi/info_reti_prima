@@ -1,0 +1,378 @@
+---
+interface Props {
+  id?: string;
+}
+const { id = 'sim-ext-' + Math.random().toString(36).slice(2, 7) } = Astro.props;
+---
+<div id={id} class="ext-card not-content no-print">
+  <div class="ext-header">
+    <h4>Simulatore Interattivo: Estensioni dei File e Associazioni dell'OS</h4>
+    <p>Abbina ogni estensione al software corretto oppure prova l'esperimento "Inganna l'OS" cambiando solo l'etichetta del file.</p>
+  </div>
+
+  <div class="ext-tabs">
+    <button type="button" class="e-tab active" data-etab="quiz">1. Associa Estensione ➔ Programma</button>
+    <button type="button" class="e-tab" data-etab="trick">2. Esperimento "Inganna l'OS"</button>
+  </div>
+
+  <!-- TAB 1: ASSOCIAZIONE -->
+  <div class="ext-panel" data-epanel="quiz">
+    <div class="score-bar">
+      <span>Seleziona un file a sinistra, poi clicca il programma giusto a destra.</span>
+      <strong class="score-pill" data-score>Abbinati: 0 / 8</strong>
+    </div>
+
+    <div class="match-grid">
+      <div class="col-box">
+        <h5>File sul Disco</h5>
+        <div class="chip-list" data-files></div>
+      </div>
+      <div class="col-box">
+        <h5>Programma / Ruolo Associato</h5>
+        <div class="chip-list" data-apps></div>
+      </div>
+    </div>
+
+    <div class="ext-feedback" data-feedback>
+      Clicca su un file nella colonna di sinistra per iniziare.
+    </div>
+
+    <div class="ext-actions">
+      <button type="button" class="e-btn" data-reset-quiz>↺ Ricomincia sfida</button>
+    </div>
+  </div>
+
+  <!-- TAB 2: INGANNA L'OS -->
+  <div class="ext-panel" data-epanel="trick" hidden>
+    <div class="trick-top">
+      <div class="trick-label">Scegli l'estensione da incollare al file di testo originale:</div>
+      <div class="trick-btns">
+        <button type="button" class="e-btn active" data-rename="txt">appunti.txt</button>
+        <button type="button" class="e-btn" data-rename="mp3">appunti.mp3</button>
+        <button type="button" class="e-btn" data-rename="jpg">appunti.jpg</button>
+        <button type="button" class="e-btn" data-rename="zip">appunti.zip</button>
+      </div>
+    </div>
+
+    <div class="trick-stage">
+      <div class="os-view">
+        <div class="file-icon" data-t-icon>📄</div>
+        <strong class="file-name" data-t-name>appunti.txt</strong>
+        <div class="os-app" data-t-app>L'OS lo apre con: Blocco Note</div>
+        <div class="os-res ok" data-t-res>✅ Aperto correttamente! L'OS usa il traduttore di testo giusto.</div>
+      </div>
+      <div class="disk-view">
+        <h5>Contenuto Reale sul Disco (Immutato!)</h5>
+        <code class="raw-txt">Testo ASCII: "Ciao classe prima!"</code>
+        <code class="raw-bin">01000011 01101001 01100001 01101111 ...</code>
+        <p class="disk-note">Cambiare l'estensione NON trasforma i bit salvati sul disco: cambia solo quale programma il Sistema Operativo prova a lanciare!</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .ext-card {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #f8fafc;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 20px;
+    margin: 1.5rem auto;
+    max-width: 880px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+  .ext-header { text-align: center; margin-bottom: 14px; }
+  .ext-header h4 { margin: 0 0 6px 0; font-size: 1.15rem; color: #0f172a; }
+  .ext-header p { margin: 0; font-size: 0.9rem; color: #475569; }
+  .ext-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .e-tab {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid #94a3b8;
+    background: #ffffff;
+    color: #0f172a;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .e-tab.active {
+    background: #0f5682;
+    border-color: #0f5682;
+    color: #ffffff;
+  }
+  .score-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 0.88rem;
+    color: #334155;
+  }
+  .score-pill {
+    background: #dbeafe;
+    color: #1e3a8a;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+  }
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 680px) {
+    .match-grid { grid-template-columns: 1fr; }
+  }
+  .col-box {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .col-box h5 { margin: 0 0 10px 0; font-size: 0.9rem; color: #0f5682; text-align: center; }
+  .chip-list { display: flex; flex-direction: column; gap: 7px; }
+  .ext-card :global(.m-item) {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 2px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .ext-card :global(.m-item:hover:not(:disabled)) {
+    border-color: #0f5682;
+    background: #eff6ff;
+  }
+  .ext-card :global(.m-item.selected) {
+    border-color: #2563eb;
+    background: #dbeafe;
+    color: #1e3a8a;
+  }
+  .ext-card :global(.m-item.matched) {
+    border-color: #16a34a;
+    background: #dcfce7;
+    color: #14532d;
+    cursor: default;
+  }
+  .ext-card :global(.m-item.wrong) {
+    border-color: #dc2626;
+    background: #fee2e2;
+    color: #991b1b;
+  }
+  .ext-feedback {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: #1e3a8a;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  .ext-feedback.ok { background: #f0fdf4; border-left-color: #16a34a; color: #166534; }
+  .ext-feedback.err { background: #fef2f2; border-left-color: #dc2626; color: #991b1b; }
+  .ext-actions { text-align: center; }
+  .e-btn {
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1px solid #94a3b8;
+    background: #ffffff;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+  }
+  .e-btn.active { background: #0f5682; border-color: #0f5682; color: #ffffff; }
+  .trick-top { text-align: center; margin-bottom: 14px; }
+  .trick-label { font-size: 0.9rem; font-weight: 700; color: #334155; margin-bottom: 8px; }
+  .trick-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .trick-stage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 680px) {
+    .trick-stage { grid-template-columns: 1fr; }
+  }
+  .os-view, .disk-view {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .file-icon { font-size: 2.6rem; }
+  .file-name { font-size: 1.1rem; font-family: ui-monospace, monospace; color: #0f5682; }
+  .os-app { font-size: 0.9rem; font-weight: 700; color: #334155; }
+  .os-res {
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .os-res.ok { background: #dcfce7; color: #166534; }
+  .os-res.err { background: #fee2e2; color: #991b1b; }
+  .disk-view h5 { margin: 0; font-size: 0.92rem; color: #0f5682; }
+  .raw-txt, .raw-bin {
+    background: #0f172a;
+    color: #38bdf8;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .disk-note { margin: 4px 0 0 0; font-size: 0.84rem; color: #475569; }
+</style>
+
+<script is:inline define:vars={{ id }}>
+  (() => {
+    const root = document.getElementById(id);
+    if (!root) return;
+
+    const tabs = Array.from(root.querySelectorAll('.e-tab'));
+    const panels = Array.from(root.querySelectorAll('.ext-panel'));
+    tabs.forEach((t) => {
+      t.addEventListener('click', () => {
+        const name = t.getAttribute('data-etab');
+        tabs.forEach((x) => x.classList.toggle('active', x === t));
+        panels.forEach((p) => { p.hidden = p.getAttribute('data-epanel') !== name; });
+      });
+    });
+
+    const pairs = [
+      { key: 'txt', file: '📄 relazione.txt', app: 'Editor di testo puro (Blocco Note / VS Code)', info: '.txt contiene testo semplice (ASCII/Unicode) senza formattazione grafica.' },
+      { key: 'pdf', file: '📕 dispensa.pdf', app: 'Lettore documenti impaginati (Acrobat / Browser)', info: '.pdf mantiene intatta l\'impaginazione su qualsiasi sistema operativo.' },
+      { key: 'jpg', file: '🖼️ gita.jpg', app: 'Visualizzatore immagini Raster compresse Lossy', info: '.jpg (JPEG) comprime fotografie riducendo molto il peso con perdita controllata.' },
+      { key: 'svg', file: '📐 logo_scuola.svg', app: 'Browser o editor di grafica Vettoriale', info: '.svg descrive forme con formule matematiche: si ingrandisce all\'infinito senza sgranare.' },
+      { key: 'mp3', file: '🎵 brano.mp3', app: 'Riproduttore audio compresso Lossy (VLC / Media Player)', info: '.mp3 sfrutta la psicoacustica riducendo di ~10 volte il peso di un audio CD.' },
+      { key: 'zip', file: '🗜️ archivio.zip', app: 'Gestore archivi compressi Lossless (7-Zip / Esplora File)', info: '.zip comprime file e cartelle senza perdere nemmeno un bit.' },
+      { key: 'py', file: '🐍 media_voti.py', app: 'Interprete Python / IDE (VS Code)', info: '.py contiene codice sorgente Python pronto per la PVM.' },
+      { key: 'exe', file: '⚙️ installa.exe', app: 'Eseguibile binario diretto del Sistema Operativo Windows', info: '.exe contiene codice macchina compilato: va eseguito solo da fonti fidate!' }
+    ];
+
+    const filesEl = root.querySelector('[data-files]');
+    const appsEl = root.querySelector('[data-apps]');
+    const scoreEl = root.querySelector('[data-score]');
+    const fbEl = root.querySelector('[data-feedback]');
+
+    let selectedFile = null;
+    let matched = new Set();
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function initQuiz() {
+      selectedFile = null;
+      matched = new Set();
+      scoreEl.textContent = `Abbinati: 0 / ${pairs.length}`;
+      fbEl.className = 'ext-feedback';
+      fbEl.textContent = 'Clicca su un file nella colonna di sinistra per iniziare.';
+
+      filesEl.innerHTML = pairs.map((p) =>
+        `<button type="button" class="m-item" data-fkey="${p.key}">${p.file}</button>`
+      ).join('');
+
+      const shuffledApps = shuffle(pairs);
+      appsEl.innerHTML = shuffledApps.map((p) =>
+        `<button type="button" class="m-item" data-akey="${p.key}">${p.app}</button>`
+      ).join('');
+
+      filesEl.querySelectorAll('.m-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const k = btn.getAttribute('data-fkey');
+          if (matched.has(k)) return;
+          selectedFile = k;
+          filesEl.querySelectorAll('.m-item').forEach((x) => x.classList.remove('selected'));
+          btn.classList.add('selected');
+          fbEl.className = 'ext-feedback';
+          fbEl.textContent = `Hai selezionato ${btn.textContent}: ora scegli il programma giusto a destra.`;
+        });
+      });
+
+      appsEl.querySelectorAll('.m-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const k = btn.getAttribute('data-akey');
+          if (matched.has(k)) return;
+          if (!selectedFile) {
+            fbEl.className = 'ext-feedback err';
+            fbEl.textContent = 'Seleziona prima un file nella colonna di sinistra!';
+            return;
+          }
+          if (selectedFile === k) {
+            matched.add(k);
+            const fBtn = filesEl.querySelector(`[data-fkey="${k}"]`);
+            fBtn.classList.remove('selected');
+            fBtn.classList.add('matched');
+            fBtn.disabled = true;
+            btn.classList.add('matched');
+            btn.disabled = true;
+            const item = pairs.find((p) => p.key === k);
+            scoreEl.textContent = `Abbinati: ${matched.size} / ${pairs.length}`;
+            fbEl.className = 'ext-feedback ok';
+            fbEl.textContent = matched.size === pairs.length
+              ? `🎉 Perfetto! Tutti gli ${pairs.length} abbinamenti completati! (${item.info})`
+              : `✅ Esatto! ${item.info}`;
+            selectedFile = null;
+          } else {
+            btn.classList.add('wrong');
+            setTimeout(() => btn.classList.remove('wrong'), 550);
+            fbEl.className = 'ext-feedback err';
+            fbEl.textContent = `❌ Non corrisponde: riprova a osservare l'estensione del file selezionato!`;
+          }
+        });
+      });
+    }
+
+    root.querySelector('[data-reset-quiz]').addEventListener('click', initQuiz);
+    initQuiz();
+
+    // TAB 2: Inganna l'OS
+    const trickInfo = {
+      txt: { icon: '📄', name: 'appunti.txt', app: 'L\'OS lo apre con: Blocco Note', ok: true, res: '✅ Aperto correttamente! L\'OS usa il traduttore di testo giusto e leggi "Ciao classe prima!".' },
+      mp3: { icon: '🎵', name: 'appunti.mp3', app: 'L\'OS lo apre con: Lettore Musicale (VLC / Media Player)', ok: false, res: '❌ Errore riproduzione! Il lettore cerca campioni audio MP3 ma trova testo ASCII.' },
+      jpg: { icon: '🖼️', name: 'appunti.jpg', app: 'L\'OS lo apre con: Visualizzatore Foto', ok: false, res: '❌ Immagine non valida! Il programma cerca pixel JPEG ma sul disco c\'è sempre il tuo testo.' },
+      zip: { icon: '🗜️', name: 'appunti.zip', app: 'L\'OS lo apre con: Gestore Archivi Compressi', ok: false, res: '❌ Archivio danneggiato! Non esiste intestazione ZIP: basta rinominarlo in .txt per recuperarlo!' }
+    };
+
+    const tBtns = Array.from(root.querySelectorAll('[data-rename]'));
+    tBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        const ext = b.getAttribute('data-rename');
+        tBtns.forEach((x) => x.classList.toggle('active', x === b));
+        const d = trickInfo[ext];
+        root.querySelector('[data-t-icon]').textContent = d.icon;
+        root.querySelector('[data-t-name]').textContent = d.name;
+        root.querySelector('[data-t-app]').textContent = d.app;
+        const resEl = root.querySelector('[data-t-res]');
+        resEl.textContent = d.res;
+        resEl.className = 'os-res ' + (d.ok ? 'ok' : 'err');
+      });
+    });
+  })();
+</script>

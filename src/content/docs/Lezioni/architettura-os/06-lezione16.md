@@ -1,6 +1,6 @@
 ---
-title: 1.6 Sistemi Operativi e File System
-description: Sistemi Operativi e File System
+title: "1.6 Il Sistema Operativo: Avvio, Kernel, Interfacce e Processi"
+description: "Ruolo del Sistema Operativo, BIOS/UEFI e Bootstrap, Astrazione, modello a cipolla (Kernel, File System, Shell), GUI vs CLI, Processi, Scheduler e Multitasking."
 ---
 
 ### Introduzione
@@ -44,8 +44,7 @@ Invece, il Sistema Operativo astrae questa realtà fisica: crea un'illusione psi
 Per capire come funziona questo traduttore, possiamo immaginare il Sistema Operativo come una grossa cipolla formata da tre strati concentrici. Per arrivare al cuore fisico della macchina (l'Hardware), un comando dato dall'utente deve attraversare questi tre livelli di traduzione:
 
 *   **A. Il Kernel (Il Nocciolo - Lo strato più profondo):** È il nucleo segreto e blindato del Sistema Operativo. È l'unico software che ha il permesso assoluto di "parlare" direttamente con l'Hardware fisico (interagendo con la CPU, la RAM e le periferiche tramite dei mini-programmi chiamati Driver). È un'area di massima sicurezza: nessun utente o programma normale (come un videogioco) può toccare l'Hardware in modo diretto. Se un programma vuole usare la scheda video o salvare un dato, deve fare una "richiesta formale" al Kernel. Se il Kernel si blocca per un errore fatale, l'intero computer crolla (è il famoso e temuto "Schermo Blu della Morte").
-*   **B. Il File System (Lo strato intermedio) e le Estensioni:** Appena sopra il Kernel, troviamo il File System: il grande bibliotecario del computer. Abbiamo detto che il disco fisso è solo un immenso oceano disordinato di 0 e 1. Il File System è la parte del sistema operativo che mappa questo oceano, organizzando i dati per dargli un senso logico. Senza di lui, non esisterebbe il concetto stesso di "File" (il documento) e di "Directory" (la cartella). Crea un vero e proprio albero logico navigabile, garantendo che i vostri documenti scolastici non si mescolino per sbaglio con le foto delle vacanze.
-    *   **Le Estensioni dei File:** Per organizzare questa immensa biblioteca, il File System utilizza un trucco ingegnoso chiamato *estensione*. È un'etichetta posta alla fine del nome del file, separata da un punto (ad esempio `.txt`, `.jpg`, `.mp3`, `.exe`). Poiché per il disco fisso tutti i file sono solo sequenze di zeri e uni, l'estensione suggerisce al Sistema Operativo quale linguaggio utilizzare per "tradurre" i dati e, di conseguenza, quale programma aprire quando l'utente fa doppio clic. Se cambiate forzatamente l'estensione di una foto `.jpg` in `.mp3`, il file non si aprirà più, perché costringerete il sistema operativo a usare un riproduttore musicale per tentare di "ascoltare" i pixel di un'immagine!
+*   **B. Il File System (Lo strato intermedio):** Appena sopra il Kernel, il File System funge da grande "bibliotecario" del disco fisso, organizzando i dati in una logica navigabile di **File** e **Cartelle** *(approfondiremo in modo organico il File System, le estensioni dei file, i percorsi e i comandi CLI nella lezione `1.12`)*.
 *   **C. L'Interfaccia Utente o Shell (La buccia - Lo strato esterno):** È lo strato superficiale, quello che guarda verso di noi e che noi possiamo toccare e vedere. È il cruscotto della nostra macchina. Quando l'utente vuole compiere un'azione, dà il comando all'interfaccia. L'interfaccia traduce la richiesta e la passa al File System, che a sua volta la passa al Kernel, che infine fa scattare fisicamente gli interruttori nell'Hardware.
 
 <figure class="schema-svg">
@@ -105,8 +104,8 @@ Questo avvicendamento avviene migliaia di volte al secondo. È così sbalorditiv
 </details>
 
 <details>
-  <summary><strong>2. Vero o Falso:</strong> Rinominando un file <code>foto.jpg</code> in <code>foto.mp3</code> si trasforma l'immagine in un file audio.</summary>
-  <p><strong>Falso.</strong> L'estensione è solo un'etichetta per il Sistema Operativo: i bit interni restano quelli di una fotografia e il lettore musicale darà errore.</p>
+  <summary><strong>2. Vero o Falso:</strong> La CLI (riga di comando) è più pesante della GUI perché richiede alla CPU di disegnare molte finestre.</summary>
+  <p><strong>Falso.</strong> È l'esatto contrario: la <strong>CLI</strong> è testuale, leggerissima e rapidissima per automatizzare compiti ripetitivi, mentre la <strong>GUI</strong> consuma più CPU e RAM per gestire grafica e animazioni.</p>
 </details>
 
 <details>

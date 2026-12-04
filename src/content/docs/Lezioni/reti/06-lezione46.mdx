@@ -1,0 +1,108 @@
+---
+title: "4.6 Sicurezza nelle Reti e Basi di Crittografia"
+description: "Principi teorici della crittografia (Cifrario di Cesare, chiave simmetrica vs asimmetrica a chiave pubblica e privata), firma digitale, Firewall e sicurezza Wi-Fi."
+---
+
+import SimulatoreCrittografia from '/src/components/SimulatoreCrittografia.astro';
+
+### Introduzione
+
+Nella lezione `4.4` abbiamo visto che il protocollo **HTTPS** protegge i nostri dati su Internet grazie alla crittografia TLS, impedendo a un malintenzionato su una rete Wi-Fi condivisa di leggere password o messaggi in transito. Ma a uno studente curioso nasce spontanea una domanda affascinante: **come fanno due computer che non si sono mai incontrati prima — il tuo smartphone e il server di una banca o di un sito web — a mettersi d'accordo su un codice segreto parlando su una rete pubblica dove chiunque può ascoltare?**
+
+In questa lezione conclusiva dell'Unità 4 scopriremo i fondamenti teorici della **Crittografia** (partendo dall'antico Cifrario di Cesare fino all'idea geniale della **chiave pubblica e privata**), capiremo come funzionano la **Firma Digitale**, il **Firewall** e la sicurezza delle reti **Wi-Fi**.
+
+---
+
+### Sviluppo dell'Argomento
+
+#### 1. Che Cos'è la Crittografia? Dal Cifrario di Cesare ai Computer
+La parola **Crittografia** deriva dal greco *kryptós* ("nascosto") e *gráphein* ("scrivere"): è la scienza matematica che trasforma un **testo in chiaro** (*plaintext*) in un **testo cifrato** (*ciphertext*) incomprensibile a chi non possiede la **chiave** per decifrarlo.
+
+Uno degli esempi più antichi è il **Cifrario di Cesare** (I secolo a.C.): Giulio Cesare spostava in avanti ogni lettera dell'alfabeto di un numero fisso di posizioni (la **chiave**, ad esempio `+3`, così `A → D`, `B → E`, `C → F`).
+*   *Perché oggi il Cifrario di Cesare è totalmente insicuro?* Perché esistono soltanto **25 chiavi possibili**! Con un semplice attacco a **forza bruta (*Brute Force*)**, un computer prova tutte le 25 combinazioni in meno di un milionesimo di secondo e scopre immediatamente il messaggio.
+*   Gli algoritmi moderni usano chiavi lunghe `128`, `256` o `2048` bit: il numero di combinazioni è così astronomico che tutti i supercomputer della Terra insieme impiegherebbero miliardi di anni per provarle tutte!
+
+#### 2. Crittografia Simmetrica vs Crittografia Asimmetrica
+Esistono due grandi famiglie di crittografia moderna, e Internet le usa **entrambe insieme**:
+
+##### A. Crittografia Simmetrica (Una Sola Chiave Condivisa)
+Mittente e destinatario utilizzano la **stessa identica chiave segreta** sia per cifrare sia per decifrare il messaggio (come una cassaforte di cui entrambi possiedono una copia della stessa chiave; lo standard mondiale oggi si chiama **AES**).
+*   **Pregio:** È **velocissima**, perfetta per cifrare enormi quantità di dati (video, file, intere connessioni HTTPS).
+*   **Il Grande Problema (Scambio della Chiave):** Come fa Alice a comunicare a Bob la chiave segreta se l'unico canale tra loro è Internet (che può essere spiato)?
+
+##### B. Crittografia Asimmetrica (Chiave Pubblica e Chiave Privata)
+Negli anni '70 alcuni matematici (Diffie, Hellman, Rivest, Shamir, Adleman — algoritmo **RSA**) risolsero il problema con un'idea geniale: invece di una sola chiave, ogni soggetto possiede una **coppia di chiavi matematicamente legate**:
+1.  **Chiave Pubblica:** Può essere distribuita liberamente a tutto il mondo (come un **lucchetto aperto** che chiunque può usare per chiudere una scatola).
+2.  **Chiave Privata:** Resta **rigorosamente segreta** nelle mani del solo proprietario (è l'unica chiave fisica capace di riaprire quel lucchetto!).
+
+Ciò che viene cifrato con la **Chiave Pubblica** di Bob può essere decifrato **esclusivamente** con la **Chiave Privata** di Bob. In questo modo Alice può inviare un segreto a Bob su una rete spiata senza aver mai condiviso nulla in precedenza!
+
+*E come fa HTTPS (`4.4`)?* Usa un approccio **ibrido**: nei primi millisecondi usa la **crittografia asimmetrica** (più lenta ma sicura nello scambio iniziale) per accordarsi su una chiave segreta temporanea di sessione, poi prosegue tutta la navigazione usando la **crittografia simmetrica** (velocissima)!
+
+<SimulatoreCrittografia />
+
+| Caratteristica | Crittografia Simmetrica (es. AES) | Crittografia Asimmetrica (es. RSA) |
+| :--- | :--- | :--- |
+| **Numero di chiavi** | **1 sola chiave** condivisa tra le parti | **2 chiavi** per soggetto (Pubblica + Privata) |
+| **Velocità di calcolo** | **Molto elevata** | Più lenta (calcoli matematici pesanti) |
+| **Scambio iniziale** | Problematico su reti pubbliche | **Sicuro** (la chiave pubblica viaggia in chiaro) |
+| **Uso in HTTPS** | Cifratura veloce di tutto il traffico | Scambio iniziale sicuro + verifica certificati |
+
+#### 3. Cenni alla Firma Digitale
+La coppia di chiavi asimmetriche permette anche l'operazione inversa: se Bob applica la propria **Chiave Privata** all'impronta matematica (*hash*) di un documento, crea una **Firma Digitale**.
+Chiunque può verificarla usando la **Chiave Pubblica** di Bob ottenendo due certezze matematiche:
+1.  **Autenticità:** il documento è stato sicuramente firmato da Bob (solo lui ha quella chiave privata);
+2.  **Integrità:** se qualcuno cambiasse anche una sola virgola del documento dopo la firma, la verifica fallirebbe istantaneamente!
+
+#### 4. Difendere il Perimetro: Firewall e Sicurezza Wi-Fi
+La crittografia protegge i dati in transito, ma occorre proteggere anche le "porte di accesso" della rete:
+
+*   **Il Firewall ("Muro tagliafuoco"):** È un dispositivo hardware (spesso integrato nel Router) o un software sul PC che funge da **portiere/dogana** tra la rete locale (LAN) e Internet. Esamina i pacchetti in ingresso e in uscita (indirizzi IP e porte logiche) e **blocca** tutto il traffico non autorizzato secondo regole precise, impedendo a estranei di connettersi ai servizi interni del computer.
+*   **Sicurezza delle Reti Wi-Fi:** Poiché le onde radio attraversano i muri e possono essere captate da chiunque nei dintorni, una rete Wi-Fi deve essere sempre protetta da cifratura moderna (**`WPA2`** o **`WPA3`**).
+    *   *Attenzione ai Wi-Fi pubblici aperti* (bar, aeroporti, stazioni senza password): il traffico radio non è cifrato alla fonte; collegandosi a un Wi-Fi aperto occorre verificare sempre che i siti usino **HTTPS** ed evitare operazioni bancarie o inserimenti di credenziali sensibili.
+
+:::tip[Idea chiave]
+La crittografia **asimmetrica** risolve il problema dello scambio delle chiavi su reti pubbliche (chiave pubblica = lucchetto aperto; chiave privata = chiave segreta), mentre la crittografia **simmetrica** garantisce la velocità necessaria per cifrare milioni di pacchetti al secondo.
+:::
+
+:::caution[Errore tipico in verifica]
+Non confondere quale chiave fa cosa nella cifratura asimmetrica: per **mandare un messaggio segreto a Bob**, Alice cifra con la **Chiave Pubblica di Bob** (così solo Bob può leggerlo con la propria Chiave Privata). La **Chiave Privata** non va MAI inviata a nessuno!
+:::
+
+### Mettiti alla prova (Domande Flash)
+
+<details>
+  <summary><strong>1. Domanda rapida:</strong> Perché il Cifrario di Cesare è vulnerabile a un attacco <em>Brute Force</em>?</summary>
+  <p>Perché ha soltanto <strong>25 chiavi possibili</strong>: qualsiasi computer le prova tutte in una frazione infinitesimale di secondo.</p>
+</details>
+
+<details>
+  <summary><strong>2. Domanda rapida:</strong> Perché il protocollo HTTPS combina crittografia asimmetrica e simmetrica invece di usarne una sola?</summary>
+  <p>Usa l'<strong>asimmetrica</strong> all'inizio per scambiare in sicurezza una chiave segreta su una rete pubblica, e poi passa alla <strong>simmetrica</strong> (molto più veloce) per cifrare tutti i dati della navigazione.</p>
+</details>
+
+<details>
+  <summary><strong>3. Vero o Falso:</strong> Un Firewall sostituisce completamente l'antivirus perché controlla il contenuto di tutti i file scaricati dall'utente.</summary>
+  <p><strong>Falso.</strong> Il Firewall controlla e filtra il <strong>traffico di rete</strong> (IP, porte e connessioni in ingresso/uscita), mentre l'antivirus analizza i file e i processi locali alla ricerca di malware.</p>
+</details>
+
+---
+
+### Sintesi
+
+*   **Crittografia:** Trasforma il testo in chiaro in testo cifrato; la sicurezza moderna dipende dalla lunghezza della chiave (contro attacchi *Brute Force*).
+*   **Simmetrica vs Asimmetrica:** La simmetrica (es. AES) usa una sola chiave condivisa ed è velocissima; l'asimmetrica (es. RSA) usa una coppia **Chiave Pubblica + Chiave Privata** risolvendo lo scambio sicuro su reti pubbliche.
+*   **Firma Digitale:** Utilizza la chiave privata del mittente per garantire **autenticità** e **integrità** di un documento o certificato.
+*   **Firewall e Wi-Fi:** Il Firewall filtra il traffico tra LAN e Internet in base a IP e porte; le reti wireless vanno protette con protocolli cifrati (`WPA2`/`WPA3`).
+
+---
+
+### Glossario
+
+*   **Crittografia:** Disciplina matematica che protegge la riservatezza dei dati trasformandoli in formato illeggibile (*ciphertext*) decifrabile solo tramite apposita chiave.
+*   **Attacco *Brute Force* (Forza Bruta):** Tentativo sistematico di violare una password o un cifrario provando automaticamente tutte le combinazioni possibili.
+*   **Crittografia Simmetrica:** Schema crittografico in cui mittente e destinatario condividono la stessa chiave segreta sia per cifrare sia per decifrare (es. AES).
+*   **Crittografia Asimmetrica:** Schema basato su una coppia di chiavi (Pubblica e Privata): ciò che è cifrato con la chiave pubblica è decifrabile solo con la corrispondente chiave privata (es. RSA).
+*   **Firma Digitale:** Meccanismo crittografico asimmetrico che garantisce l'identità del firmatario (autenticità) e l'inalterabilità del documento (integrità).
+*   **Firewall:** Sistema hardware o software di sicurezza che monitora e filtra i pacchetti in transito tra la rete locale e Internet bloccando connessioni non autorizzate.
+*   **WPA2 / WPA3:** Protocolli standard di cifratura e autenticazione che proteggono le comunicazioni radio sulle reti Wi-Fi.

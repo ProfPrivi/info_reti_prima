@@ -1,0 +1,143 @@
+---
+title: "1.12 Il File System, Estensioni, CLI, Backup e Cloud Computing"
+description: "Organizzazione del File System, estensioni dei file e associazioni programmi, percorsi assoluti e relativi, confronto CLI Windows vs Linux, Cloud Computing e Regola del Backup 3-2-1."
+---
+
+import SimulatoreEstensioni from '/src/components/SimulatoreEstensioni.astro';
+import SimulatoreCLI from '/src/components/SimulatoreCLI.astro';
+
+### Introduzione
+
+Nella lezione `1.6` abbiamo visto che il Sistema Operativo si organizza "a cipolla" e che lo strato intermedio — il **File System** — svolge il ruolo di "bibliotecario" del disco fisso, trasformando miliardi di bit sparsi sulle memorie di massa in documenti e cartelle ordinati.
+
+In questa lezione dedichiamo finalmente uno sguardo completo e organico a **come vengono gestiti, nominati, raggiunti e protetti i nostri file**: scopriremo come funzionano le **estensioni dei file**, come ci si orienta nell'albero del File System tramite **percorsi assoluti e relativi** (confrontando anche i comandi **CLI di Windows e Linux**), che cos'è davvero il **Cloud Computing** e perché la **Regola del Backup 3-2-1** è l'unica vera assicurazione contro la perdita di dati.
+
+---
+
+### Sviluppo dell'Argomento
+
+#### 1. Il File System e il Ruolo delle Estensioni dei File
+Sul disco SSD o HDD non esistono fisicamente né "cartelle gialle" né "fogli": esistono soltanto lunghissime sequenze di `0` e `1`. Il **File System** è il sottosistema del Sistema Operativo che mappa questo oceano di bit in **File** (singoli documenti o programmi) e **Directory** (cartelle), tenendo traccia di nome, posizione, dimensione, data di modifica e permessi di accesso.
+
+Ma se sul disco ogni file è solo una sequenza di bit, **come fa il Sistema Operativo a capire se deve aprirlo con un editor di testo, un lettore musicale o un visualizzatore di foto?**
+Usa un'etichetta posta alla fine del nome, separata da un punto: l'**Estensione del File** (es. `.txt`, `.pdf`, `.jpg`, `.mp3`, `.zip`, `.py`, `.exe`).
+
+*   L'estensione è una pura **convenzione di astrazione**: dice al Sistema Operativo quale applicazione associata lanciare quando fai doppio clic.
+*   **Attenzione:** cambiare manualmente l'estensione di un file (es. rinominare `appunti.txt` in `appunti.mp3`) **non trasforma affatto i bit interni**! Inganna soltanto il Sistema Operativo, costringendolo a provare ad aprire del testo con un lettore musicale (che restituirà un errore di formato).
+
+<SimulatoreEstensioni />
+
+#### 2. L'Albero del File System: Percorsi Assoluti vs Relativi
+Il File System organizza cartelle e file in una **struttura gerarchica ad albero rovesciato**, che parte da un unico punto di origine chiamato **Radice (*Root*)**:
+*   Su **Windows**, ogni unità ha la propria radice (es. `C:\`), il separatore è la barra rovesciata `\` e i nomi dei file **non** distinguono maiuscole e minuscole (*case-insensitive*).
+*   Su **Linux e macOS** (così come negli URL del Web!), esiste un'unica radice `/`, il separatore è la barra dritta `/` e su Linux i nomi distinguono rigorosamente maiuscole e minuscole (*case-sensitive*: `Scuola` e `scuola` sono due cartelle diverse!).
+
+<figure class="schema-svg">
+  <svg viewBox="0 0 680 220" width="640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Albero gerarchico del File System con percorsi assoluti e relativi">
+  <rect x="275" y="10" width="130" height="36" rx="8" fill="#0f5682" stroke="#38bdf8" stroke-width="2" />
+  <text x="340" y="33" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#ffffff">C:\ o / (Radice)</text>
+  <line x1="340" y1="46" x2="180" y2="82" stroke="#38bdf8" stroke-width="2.5" />
+  <line x1="340" y1="46" x2="500" y2="82" stroke="#38bdf8" stroke-width="2.5" />
+  <rect x="115" y="82" width="130" height="36" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="180" y="105" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#1e3a8a">Scuola</text>
+  <rect x="435" y="82" width="130" height="36" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="500" y="105" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#1e3a8a">Foto</text>
+  <line x1="180" y1="118" x2="105" y2="158" stroke="#38bdf8" stroke-width="2" />
+  <line x1="180" y1="118" x2="255" y2="158" stroke="#38bdf8" stroke-width="2" />
+  <line x1="500" y1="118" x2="500" y2="158" stroke="#38bdf8" stroke-width="2" />
+  <rect x="30" y="158" width="150" height="38" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="105" y="182" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#92400e">appunti.pdf / lista.txt</text>
+  <rect x="195" y="158" width="145" height="38" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="267" y="182" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#14532d">Python (ciao.py)</text>
+  <rect x="425" y="158" width="150" height="38" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="500" y="182" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#92400e">gita.jpg</text>
+  </svg>
+  <figcaption>Struttura ad albero del File System: ogni risorsa è raggiungibile dalla radice (percorso assoluto) o dalla cartella corrente (percorso relativo).</figcaption>
+</figure>
+
+*   **Percorso Assoluto (*Absolute Path*):** Parte sempre dalla **radice** (`C:\Scuola\appunti.pdf` su Windows, `/Scuola/appunti.pdf` su Linux) e funziona da qualsiasi posizione.
+*   **Percorso Relativo (*Relative Path*):** Parte dalla **cartella corrente** sfruttando due simboli universali: **`.`** (cartella corrente) e **`..`** (cartella padre, un livello sopra). Se siamo in `Python`, per leggere `lista.txt` nella cartella superiore usiamo `..\lista.txt` (Windows) o `../lista.txt` (Linux).
+
+##### Paragone Rapido: CLI di Windows (CMD) vs Linux (Bash)
+Un tecnico informatico lavora sia su Windows sia su server Linux. Pur cambiando alcuni nomi di comando, la logica di navigazione del File System è **identica**:
+
+| Operazione | Windows (`CMD`) | Linux / macOS (`Bash`) |
+| :--- | :--- | :--- |
+| **Elenca file e cartelle** | `dir` | `ls` |
+| **Mostra percorso corrente** | `cd` *(senza argomenti)* | `pwd` (*Print Working Directory*) |
+| **Entra in una cartella / Sali** | `cd Python` / `cd ..` | `cd Python` / `cd ..` |
+| **Crea una nuova cartella** | `mkdir Appunti` | `mkdir Appunti` |
+| **Mostra contenuto file di testo** | `type lista.txt` | `cat lista.txt` |
+| **Pulisci lo schermo** | `cls` | `clear` |
+
+<SimulatoreCLI />
+
+#### 3. Che Cos'è Davvero il Cloud Computing?
+Spesso immaginiamo il **Cloud** ("la nuvola") come uno spazio immateriale nel cielo. In realtà il **Cloud Computing** eroga risorse informatiche (archiviazione, potenza di calcolo, software) **su richiesta via Internet**, ospitate dentro enormi capannoni climatizzati e ridondanti chiamati **Data Center** (*"il Cloud è il computer di qualcun altro!"*).
+
+Il modello che usiamo ogni giorno a scuola si chiama **SaaS (*Software as a Service*)**: accediamo alle applicazioni direttamente dal browser senza installarle localmente (es. Microsoft 365/Teams, Google Docs, registro elettronico).
+
+| Aspetto | Archiviazione Locale (SSD / USB) | Archiviazione Cloud (OneDrive / Drive) |
+| :--- | :--- | :--- |
+| **Accesso senza Internet** | **Sempre disponibile** | Limitato (solo file scaricati offline) |
+| **Accesso da più dispositivi** | Solo dal dispositivo fisico | Da PC, smartphone e tablet ovunque |
+| **Collaborazione simultanea** | Difficile (copie multiple) | **Immediata** sullo stesso documento |
+| **Controllo e Privacy** | Totale (i dati restano fisicamente da te) | Dipende dal fornitore e dalla sicurezza dell'account |
+
+#### 4. Sincronizzazione ≠ Backup e la Regola 3-2-1
+Salvare i file in una cartella sincronizzata (OneDrive, Google Drive) **non equivale a fare un Backup**:
+*   **Sincronizzazione (*Sync*):** Mantiene **identica** una cartella su più dispositivi in tempo reale. Se cancelli per errore un file o un **Ransomware** cifra i tuoi documenti sul PC, la sincronizzazione replica il danno anche sul Cloud!
+*   **Backup (Copia di Sicurezza):** È una **fotografia storica e indipendente** dei dati a una certa data, conservata separatamente per tornare indietro nel tempo dopo guasti, furti o attacchi.
+
+Per dati importanti si applica la **Regola del Backup 3-2-1**:
+*   **`3` copie** dei dati (originale + almeno `2` backup);
+*   **`2` supporti diversi** (es. SSD del PC + disco esterno USB/NAS);
+*   **`1` copia fuori sede (*off-site*)** (es. archivio cifrato in Cloud o in un edificio diverso).
+
+:::tip[Idea chiave]
+L'**estensione** dice all'OS quale programma usare, il **percorso** (assoluto o relativo) dice dove si trova il file nell'albero, e il **Backup 3-2-1** garantisce di non perderlo mai (a differenza della semplice sincronizzazione!).
+:::
+
+:::caution[Errore tipico in verifica]
+Attenzione a due trappole frequenti:
+1. Rinominare `foto.jpg` in `foto.mp3` **non** converte il file: i bit sul disco restano invariati!
+2. Su Linux i nomi di file e cartelle sono **case-sensitive** (`Scuola` ≠ `scuola`) e la radice è `/` (mentre su Windows è `C:\`).
+:::
+
+### Mettiti alla prova (Domande Flash)
+
+<details>
+  <summary><strong>1. Vero o Falso:</strong> Rinominando un file <code>foto.jpg</code> in <code>foto.mp3</code> si trasforma l'immagine in un file audio.</summary>
+  <p><strong>Falso.</strong> L'estensione è solo un'etichetta di astrazione per il Sistema Operativo: i bit sul disco restano quelli di una fotografia e il lettore musicale restituirà un errore.</p>
+</details>
+
+<details>
+  <summary><strong>2. Domanda rapida:</strong> Quali comandi equivalenti usi su Windows CMD e su Linux Bash per (a) elencare i file e (b) leggere un file di testo?</summary>
+  <p>(a) <code>dir</code> su Windows ↔ <code>ls</code> su Linux; (b) <code>type</code> su Windows ↔ <code>cat</code> su Linux.</p>
+</details>
+
+<details>
+  <summary><strong>3. Domanda rapida:</strong> Cosa significano i tre numeri della Regola del Backup <code>3-2-1</code>?</summary>
+  <p><strong>3</strong> copie totali dei dati, su almeno <strong>2</strong> supporti fisici diversi, con almeno <strong>1</strong> copia conservata fuori sede (<em>off-site</em>).</p>
+</details>
+
+---
+
+### Sintesi
+
+*   **File System ed Estensioni:** Il File System organizza i bit in file e cartelle ad albero; l'estensione (`.txt`, `.pdf`, `.jpg`, `.py`, `.exe`) associa il file al programma adatto senza alterarne la codifica binaria interna.
+*   **Percorsi e CLI (Windows vs Linux):** Il percorso assoluto parte dalla radice (`C:\` o `/`), il percorso relativo dalla posizione corrente (`.` e `..`). La logica CLI è identica tra Windows (`dir`, `cd`, `type`, `cls`) e Linux (`ls`, `pwd`, `cat`, `clear`).
+*   **Cloud Computing:** Risorse e software (*SaaS*) erogati via Internet da grandi **Data Center** remoti.
+*   **Backup 3-2-1:** La sincronizzazione replica anche errori e ransomware; un vero backup mantiene `3` copie su `2` supporti diversi con almeno `1` copia fuori sede.
+
+---
+
+### Glossario
+
+*   **File System:** Sottosistema del Sistema Operativo che organizza, mappa e gestisce i dati sulle memorie di massa tramite file e directory ad albero.
+*   **Estensione File:** Suffisso posto dopo l'ultimo punto nel nome di un file (es. `.pdf`, `.mp3`) che indica al Sistema Operativo quale programma usare per interpretarlo.
+*   **Radice (*Root*):** Directory all'apice dell'albero del File System (`C:\` su Windows, `/` su Linux/macOS).
+*   **Percorso Assoluto / Relativo:** L'assoluto parte sempre dalla radice; il relativo parte dalla directory corrente tramite `.` e `..`.
+*   **Case-Sensitive:** Proprietà (tipica di Linux) per cui lettere maiuscole e minuscole vengono considerate caratteri distinti nei nomi di file e comandi.
+*   **Cloud Computing / SaaS:** Erogazione via Internet di archiviazione, calcolo e software (*Software as a Service*) ospitati in Data Center remoti.
+*   **Backup (Regola 3-2-1):** Copia storica indipendente dei dati secondo lo standard 3 copie, 2 supporti diversi, 1 copia fuori sede.

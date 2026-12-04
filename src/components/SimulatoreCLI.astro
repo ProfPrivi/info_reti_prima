@@ -1,0 +1,396 @@
+---
+interface Props {
+  id?: string;
+}
+const { id = 'sim-cli-' + Math.random().toString(36).slice(2, 7) } = Astro.props;
+---
+<div id={id} class="cli-card not-content no-print">
+  <div class="cli-header">
+    <h4>Simulatore Interattivo: Mini-Terminale CLI (Windows vs Linux)</h4>
+    <p>Naviga l'albero del File System della lezione lanciando comandi veri e confronta subito Windows CMD e Linux Bash.</p>
+  </div>
+
+  <div class="cli-top">
+    <div class="os-switch">
+      <button type="button" class="os-btn active" data-os="win">🪟 Windows (CMD)</button>
+      <button type="button" class="os-btn" data-os="linux">🐧 Linux / macOS (Bash)</button>
+    </div>
+    <div class="path-badge">
+      Percorso attuale: <code data-cur-path>C:\Scuola</code>
+    </div>
+  </div>
+
+  <div class="quick-cmds" data-quick-wrap></div>
+
+  <div class="term-window">
+    <div class="term-output" data-output></div>
+    <form class="term-form" data-form>
+      <span class="term-prompt" data-prompt>C:\Scuola&gt;</span>
+      <input type="text" class="term-input" data-input autocomplete="off" spellcheck="false" placeholder="Scrivi un comando (es. dir, cd Python, cd .., mkdir Test, help)..." />
+      <button type="submit" class="run-btn">Invio ↵</button>
+    </form>
+  </div>
+
+  <div class="compare-box" data-compare>
+    💡 Suggerimento: clicca un comando rapido sopra o digita <code>help</code> per vedere il paragone tra Windows e Linux.
+  </div>
+</div>
+
+<style>
+  .cli-card {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #f8fafc;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 20px;
+    margin: 1.5rem auto;
+    max-width: 880px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+  .cli-header { text-align: center; margin-bottom: 14px; }
+  .cli-header h4 { margin: 0 0 6px 0; font-size: 1.15rem; color: #0f172a; }
+  .cli-header p { margin: 0; font-size: 0.9rem; color: #475569; }
+  .cli-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .os-switch { display: flex; gap: 8px; flex-wrap: wrap; }
+  .os-btn {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid #94a3b8;
+    background: #ffffff;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+  }
+  .os-btn.active { background: #0f5682; border-color: #0f5682; color: #ffffff; }
+  .path-badge { font-size: 0.85rem; font-weight: 700; color: #334155; }
+  .path-badge code {
+    background: #dbeafe;
+    color: #1e3a8a;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-weight: 800;
+  }
+  .quick-cmds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .cli-card :global(.q-chip) {
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f5682;
+    font-family: ui-monospace, monospace;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .cli-card :global(.q-chip:hover) {
+    background: #e0f2fe;
+    border-color: #0284c7;
+  }
+  .term-window {
+    background: #0b1220;
+    color: #e2e8f0;
+    border-radius: 10px;
+    padding: 14px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88rem;
+    border: 1px solid #334155;
+    margin-bottom: 12px;
+  }
+  .term-output {
+    height: 210px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    line-height: 1.48;
+    margin-bottom: 10px;
+  }
+  .cli-card :global(.line-cmd) { color: #38bdf8; font-weight: 700; }
+  .cli-card :global(.line-err) { color: #f87171; }
+  .cli-card :global(.line-ok) { color: #4ade80; }
+  .term-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid #1e293b;
+    padding-top: 10px;
+  }
+  .term-prompt { color: #facc15; font-weight: 700; white-space: nowrap; }
+  .term-input {
+    flex: 1;
+    background: #111827;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    min-width: 120px;
+  }
+  .run-btn {
+    padding: 7px 12px;
+    border-radius: 6px;
+    border: none;
+    background: #0f5682;
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .compare-box {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    color: #1e3a8a;
+    font-weight: 600;
+  }
+</style>
+
+<script is:inline define:vars={{ id }}>
+  (() => {
+    const root = document.getElementById(id);
+    if (!root) return;
+
+    function createInitialFS() {
+      return {
+        type: 'dir',
+        children: {
+          Scuola: {
+            type: 'dir',
+            children: {
+              'appunti.pdf': { type: 'file', content: '[File PDF binario] Dispensa di Informatica e Reti - Modulo 1.' },
+              'lista.txt': { type: 'file', content: 'Compiti per lunedì:\n1) Ripassare percorsi assoluti e relativi\n2) Regola del Backup 3-2-1' },
+              Python: {
+                type: 'dir',
+                children: {
+                  'ciao.py': { type: 'file', content: 'nome = "Classe 1A"\nprint("Benvenuti nella CLI,", nome)' }
+                }
+              }
+            }
+          },
+          Foto: {
+            type: 'dir',
+            children: {
+              'gita.jpg': { type: 'file', content: '[Immagine JPEG 1920x1080] Ricordo della gita scolastica.' }
+            }
+          }
+        }
+      };
+    }
+
+    let fsRoot = createInitialFS();
+    let cwd = ['Scuola'];
+    let os = 'win';
+
+    const outEl = root.querySelector('[data-output]');
+    const promptEl = root.querySelector('[data-prompt]');
+    const pathEl = root.querySelector('[data-cur-path]');
+    const inpEl = root.querySelector('[data-input]');
+    const cmpEl = root.querySelector('[data-compare]');
+    const quickEl = root.querySelector('[data-quick-wrap]');
+    const osBtns = Array.from(root.querySelectorAll('.os-btn'));
+
+    function fmtPath(arr) {
+      if (os === 'win') return 'C:\\' + arr.join('\\');
+      return '/' + arr.join('/');
+    }
+
+    function getNode(parts) {
+      let cur = fsRoot;
+      for (const p of parts) {
+        if (!cur || cur.type !== 'dir') return null;
+        const foundKey = Object.keys(cur.children).find((k) =>
+          os === 'win' ? k.toLowerCase() === p.toLowerCase() : k === p
+        );
+        if (!foundKey) return null;
+        cur = cur.children[foundKey];
+      }
+      return cur;
+    }
+
+    function resolvePath(raw) {
+      let str = raw.trim();
+      let base = [...cwd];
+      if (/^[cC]:[\\/]/.test(str)) {
+        base = [];
+        str = str.slice(3);
+      } else if (str.startsWith('/') || str.startsWith('\\')) {
+        base = [];
+        str = str.slice(1);
+      }
+      const segs = str.split(/[\\/]+/).filter(Boolean);
+      for (const s of segs) {
+        if (s === '.') continue;
+        if (s === '..') {
+          if (base.length > 0) base.pop();
+        } else {
+          const parent = getNode(base);
+          if (!parent || parent.type !== 'dir') return null;
+          const match = Object.keys(parent.children).find((k) =>
+            os === 'win' ? k.toLowerCase() === s.toLowerCase() : k === s
+          );
+          base.push(match || s);
+        }
+      }
+      return base;
+    }
+
+    function appendLine(text, cls = '') {
+      const div = document.createElement('div');
+      if (cls) div.className = cls;
+      div.textContent = text;
+      outEl.appendChild(div);
+      outEl.scrollTop = outEl.scrollHeight;
+    }
+
+    function updatePromptAndQuick() {
+      const p = fmtPath(cwd);
+      pathEl.textContent = p;
+      promptEl.textContent = os === 'win' ? `${p}>` : `studente@pc:${p}$`;
+
+      const chips = os === 'win'
+        ? ['dir', 'cd', 'cd Python', 'cd ..', 'cd C:\\Foto', 'type lista.txt', 'mkdir Appunti', 'cls', 'help']
+        : ['ls', 'pwd', 'cd Python', 'cd ..', 'cd /Foto', 'cat lista.txt', 'mkdir Appunti', 'clear', 'help'];
+
+      quickEl.innerHTML = chips.map((c) => `<button type="button" class="q-chip">${c}</button>`).join('');
+      quickEl.querySelectorAll('.q-chip').forEach((b) => {
+        b.addEventListener('click', () => runCommand(b.textContent));
+      });
+    }
+
+    function runCommand(raw) {
+      const cmdLine = raw.trim();
+      if (!cmdLine) return;
+      appendLine(`${promptEl.textContent} ${cmdLine}`, 'line-cmd');
+
+      const parts = cmdLine.split(/\s+/);
+      const cmd = parts[0].toLowerCase();
+      const arg = parts.slice(1).join(' ');
+
+      if (cmd === 'cls' || cmd === 'clear') {
+        outEl.innerHTML = '';
+        cmpEl.innerHTML = `Confronto OS: <strong>Windows</strong> usa <code>cls</code> &nbsp;↔&nbsp; <strong>Linux/macOS</strong> usa <code>clear</code>.`;
+        return;
+      }
+
+      if (cmd === 'help') {
+        appendLine(
+          'Comandi supportati:\n' +
+          '  dir  (Win) / ls    (Linux) -> Elenca file e cartelle\n' +
+          '  cd   (Win) / pwd   (Linux) -> Mostra il percorso assoluto attuale\n' +
+          '  cd <percorso>              -> Cambia cartella (es. cd Python, cd .., cd /Foto)\n' +
+          '  type (Win) / cat   (Linux) -> Legge il contenuto di un file (es. lista.txt)\n' +
+          '  mkdir <nome>               -> Crea una nuova cartella\n' +
+          '  cls  (Win) / clear (Linux) -> Pulisce il terminale'
+        );
+        cmpEl.innerHTML = 'Prova sia un <strong>percorso relativo</strong> (<code>cd Python</code>, <code>cd ..</code>) sia uno <strong>assoluto</strong> (<code>cd C:\\Foto</code> / <code>cd /Foto</code>)!';
+        return;
+      }
+
+      if (cmd === 'dir' || cmd === 'ls') {
+        const node = getNode(cwd);
+        const keys = Object.keys(node.children).sort();
+        if (keys.length === 0) {
+          appendLine('(cartella vuota)');
+        } else {
+          const rows = keys.map((k) => {
+            const item = node.children[k];
+            return item.type === 'dir' ? `  [DIR]  ${k}` : `  [FILE] ${k}`;
+          });
+          appendLine(rows.join('\n'));
+        }
+        cmpEl.innerHTML = `Confronto OS: <strong>Windows</strong> usa <code>dir</code> &nbsp;↔&nbsp; <strong>Linux/macOS</strong> usa <code>ls</code> (entrambi elencano il contenuto della cartella corrente).`;
+        return;
+      }
+
+      if (cmd === 'pwd' || (cmd === 'cd' && !arg)) {
+        appendLine(fmtPath(cwd), 'line-ok');
+        cmpEl.innerHTML = `Confronto OS: <strong>Windows</strong> mostra il percorso con <code>cd</code> (senza argomenti) &nbsp;↔&nbsp; <strong>Linux/macOS</strong> usa <code>pwd</code> (Print Working Directory).`;
+        return;
+      }
+
+      if (cmd === 'cd') {
+        const target = resolvePath(arg);
+        const node = target ? getNode(target) : null;
+        if (!node || node.type !== 'dir') {
+          appendLine(`Errore: cartella "${arg}" non trovata.${os === 'linux' ? ' (Ricorda: Linux distingue MAIUSCOLE e minuscole!)' : ''}`, 'line-err');
+          return;
+        }
+        cwd = target;
+        updatePromptAndQuick();
+        const tipo = (/^[cC]:[\\/]/.test(arg) || arg.startsWith('/') || arg.startsWith('\\'))
+          ? 'percorso ASSOLUTO (parte dalla radice)'
+          : 'percorso RELATIVO (parte dalla cartella corrente)';
+        cmpEl.innerHTML = `Navigazione eseguita con <strong>${tipo}</strong>! Nota: <code>cd</code> e <code>..</code> funzionano allo stesso modo su Windows e Linux, ma cambiano radice (<code>C:\\</code> vs <code>/</code>) e separatore (<code>\\</code> vs <code>/</code>).`;
+        return;
+      }
+
+      if (cmd === 'type' || cmd === 'cat') {
+        if (!arg) {
+          appendLine(`Uso corretto: ${cmd} <nome_file>`, 'line-err');
+          return;
+        }
+        const target = resolvePath(arg);
+        const node = target ? getNode(target) : null;
+        if (!node || node.type !== 'file') {
+          appendLine(`Errore: file "${arg}" non trovato.`, 'line-err');
+          return;
+        }
+        appendLine(node.content, 'line-ok');
+        cmpEl.innerHTML = `Confronto OS: <strong>Windows</strong> legge un file con <code>type</code> &nbsp;↔&nbsp; <strong>Linux/macOS</strong> usa <code>cat</code>.`;
+        return;
+      }
+
+      if (cmd === 'mkdir') {
+        const clean = arg.replace(/[\\/]/g, '').trim();
+        if (!clean) {
+          appendLine('Uso corretto: mkdir <nome_cartella>', 'line-err');
+          return;
+        }
+        const node = getNode(cwd);
+        if (node.children[clean]) {
+          appendLine(`La cartella "${clean}" esiste già.`, 'line-err');
+          return;
+        }
+        node.children[clean] = { type: 'dir', children: {} };
+        appendLine(`Cartella "${clean}" creata in ${fmtPath(cwd)}.`, 'line-ok');
+        cmpEl.innerHTML = `Confronto OS: <code>mkdir</code> (Make Directory) è <strong>identico</strong> sia su Windows sia su Linux/macOS!`;
+        return;
+      }
+
+      appendLine(`Comando "${cmd}" non riconosciuto. Digita "help" per l'elenco dei comandi.`, 'line-err');
+    }
+
+    osBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        os = b.getAttribute('data-os');
+        osBtns.forEach((x) => x.classList.toggle('active', x === b));
+        updatePromptAndQuick();
+        appendLine(`--- Modalità cambiata in ${os === 'win' ? 'Windows CMD (radice C:\\, case-insensitive)' : 'Linux Bash (radice /, case-sensitive)'} ---`);
+      });
+    });
+
+    root.querySelector('[data-form]').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runCommand(inpEl.value);
+      inpEl.value = '';
+    });
+
+    updatePromptAndQuick();
+    appendLine('Benvenuto nel mini-terminale didattico! Digita "dir" (Windows) o "ls" (Linux) per iniziare.');
+  })();
+</script>

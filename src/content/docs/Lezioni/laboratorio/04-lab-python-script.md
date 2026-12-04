@@ -1,5 +1,5 @@
 ---
-title: Lab 3 - Raccolta Script Completi di Python (3.2 - 3.6)
+title: Lab 3.1 - Raccolta Script Completi di Python (3.2 - 3.6)
 description: Raccolta laboratoriale degli script Python completi e commentati collegati alle lezioni teoriche sui tipi, selezioni, cicli, liste, tuple, set e dizionari.
 ---
 

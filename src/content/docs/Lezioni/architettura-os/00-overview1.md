@@ -1,6 +1,6 @@
 ---
 title: 1 Overview
-description: Panoramica, mappa degli argomenti e obiettivi di apprendimento del Modulo 1 (Architettura & OS).
+description: "Panoramica, mappa degli argomenti e obiettivi di apprendimento del Modulo 1 (Architettura & OS)."
 ---
 
 <iframe 
@@ -14,12 +14,24 @@ description: Panoramica, mappa degli argomenti e obiettivi di apprendimento del 
 </iframe>
 
 ### Obiettivi del Modulo 1
-In questa prima unità scopriamo **come è fatto e come ragiona un calcolatore** partendo dalla corrente elettrica fino al Sistema Operativo:
-* Comprendere la nascita dell'informatica, la Macchina di Turing e l'Architettura di Von Neumann (`1.1`, `1.7`).
-* Capire perché il computer usa il sistema binario (`0` e `1`), come converte numeri, testi, suoni e immagini e come comprime i dati (`1.2`, `1.3`, `1.4`, `1.8`, `1.9`).
-* Applicare l'Algebra di Boole e le porte logiche alla base dei circuiti della CPU (`1.5`).
-* Conoscere l'architettura a strati del Sistema Operativo, il File System e il Multitasking (`1.6`).
+In questa prima unità scopriamo **la storia, l'architettura interna e l'utilizzo consapevole del computer**, partendo dalla corrente elettrica fino al Sistema Operativo, alle licenze software e al Cloud:
+
+### Mappa del Percorso
+| Lezione | Tema Centrale | Concetti Chiave |
+| :--- | :--- | :--- |
+| **1.1** | Radici e Architettura | Abaco, Pascalina, Macchina di Turing, Architettura di Von Neumann, Bus |
+| **1.2** | Comunicazione e Codice | Modello Shannon-Weaver, Codice Macchina, Alto vs Basso livello, Compilatore/Interprete |
+| **1.3** | Binario ed Hardware | Relè, Valvole, Transistor, Analogico vs Digitale, Campionamento e Nyquist |
+| **1.4** | Codifica e Conversioni | Bit/Byte, Binario/Esadecimale, ASCII/Unicode, Bitmap RGB vs Vettoriale |
+| **1.5** | Logica Booleana | Operatori AND/OR/NOT/NAND/NOR/XOR, Tabelle di Verità, Reti Logiche |
+| **1.6** | Il Sistema Operativo | Bootstrap/BIOS, Astrazione, Kernel, Interfacce GUI vs CLI, Scheduler e Multitasking |
+| **1.7** | CPU e Memorie | Clock, Ciclo Fetch–Decode–Execute, Collo di Bottiglia, Piramide Cache/RAM/SSD/HDD |
+| **1.8** | Aritmetica Binaria | Addizione binaria, Semi-sommatore, Complemento a 2, Overflow, `KB` vs `KiB` |
+| **1.9** | Peso e Compressione | Calcolo peso file grezzi, Compressione Lossless (RLE/ZIP) vs Lossy (JPEG/MP3/MP4) |
+| **1.10** | Storia Moderna | Ada Lovelace, 5 Generazioni, Faggin/Intel 4004, Legge di Moore, Olivetti P101, PC e GUI |
+| **1.11** | Software e Licenze | Categorie software, Sorgente vs Eseguibile, Proprietario, Freeware, Open Source, Creative Commons |
+| **1.12** | File System, CLI e Cloud | File System, estensioni, percorsi assoluti/relativi, CLI Windows vs Linux, Cloud e Backup 3-2-1 |
 
 :::tip[Collegamento con il Laboratorio]
-Le attività pratiche collegate a questa unità (CLI, Task Manager, porte logiche, Audacity, Pixel RGB, estensioni) sono raccolte nella sezione dedicata [**Lab 1 - Architettura, Logica e OS**](/info_reti_prima/lezioni/laboratorio/01-lab-architettura/).
+Le attività pratiche collegate a questa unità sono raccolte nella sezione dedicata: [**Lab 1 - Architettura, Logica e OS**](/info_reti_prima/lezioni/laboratorio/01-lab-architettura/) e [**Lab 5 - Percorsi, Backup, Phishing e Licenze**](/info_reti_prima/lezioni/laboratorio/07-lab-sicurezza-cloud/).
 :::

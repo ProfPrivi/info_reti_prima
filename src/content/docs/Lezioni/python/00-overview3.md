@@ -19,5 +19,5 @@ In questa unità passiamo dalla logica visiva dei diagrammi di flusso a un vero 
 | **3.8** | Errori e Qualità | Sintassi vs Runtime vs Logica, `try/except`, principio DRY e *edge cases* |
 
 :::tip[Collegamento con il Laboratorio]
-Gli script completi e commentati collegati alle lezioni `3.1 – 3.6` sono raccolti nella sezione dedicata [**Lab 3 - Raccolta Script Python**](/info_reti_prima/lezioni/laboratorio/04-lab-python-script/).
+Gli script completi e commentati (`3.2 – 3.6`) e le 18 tracce di esercizi graduati sono raccolti nella sezione dedicata: [**Lab 3.1 - Raccolta Script Python**](/info_reti_prima/lezioni/laboratorio/04-lab-python-script/) e [**Lab 3.2 - Palestra Python**](/info_reti_prima/lezioni/laboratorio/05-lab-python-esercizi/).
 :::
